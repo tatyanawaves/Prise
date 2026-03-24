@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Прайс-лист — Академия Hogwarts</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@400;500;600;700&family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1E3A5F;
+    --blue-light: #4A90D9;
+    --blue-dark: #0F2440;
+    --green: #2D6A4F;
+    --green-light: #52B788;
+    --green-dark: #1B4332;
+    --silver: #C0C0C0;
+    --silver-light: #E8E8E8;
+    --white: #FFFFFF;
+    --off-white: #F0F4F8;
+    --cream: #EAF0F6;
+    --dark: #0A0E14;
+    --text-dark: #1A1A2E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .price-sheet {
+    width: 860px;
+    background: linear-gradient(180deg, var(--off-white) 0%, var(--cream) 100%);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 120px rgba(30,58,95,0.2);
+  }
+
+  .price-sheet::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(30,58,95,0.012) 2px,
+        rgba(30,58,95,0.012) 4px
+      );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .border-frame {
+    position: absolute;
+    inset: 12px;
+    border: 2.5px solid var(--blue);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .border-frame::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid var(--green);
+    opacity: 0.4;
+  }
+
+  .corner {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    z-index: 3;
+  }
+  .corner svg { width: 100%; height: 100%; }
+  .corner-tl { top: 8px; left: 8px; }
+  .corner-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+  .corner-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+  .corner-br { bottom: 8px; right: 8px; transform: scale(-1); }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    padding: 50px 55px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .shield-icon {
+    display: block;
+    margin: 0 auto 10px;
+    width: 72px;
+    height: 72px;
+    opacity: 0.9;
+  }
+
+  .academy-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--green-dark);
+    margin-bottom: 2px;
+  }
+
+  .hogwarts-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 62px;
+    color: var(--blue-dark);
+    line-height: 1;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 0 rgba(30,58,95,0.1);
+  }
+
+  .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 24px;
+    color: var(--green);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+  }
+  .subtitle::before,
+  .subtitle::after {
+    content: '◆';
+    font-size: 10px;
+    vertical-align: middle;
+    margin: 0 14px;
+    color: var(--blue-light);
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 28px 0;
+    gap: 12px;
+  }
+  .divider-line {
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--blue), transparent);
+  }
+  .divider-diamond {
+    width: 10px;
+    height: 10px;
+    background: var(--green);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--blue-dark);
+    text-align: center;
+    margin-bottom: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .section-note {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    color: var(--text-dark);
+    text-align: center;
+    opacity: 0.65;
+    margin-bottom: 24px;
+  }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 10px;
+  }
+
+  .course-card {
+    background: linear-gradient(145deg, var(--blue), var(--blue-dark));
+    border-radius: 14px;
+    padding: 26px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(15,36,64,0.35);
+  }
+
+  .course-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3.5px;
+    background: linear-gradient(90deg, var(--green-dark), var(--green-light), var(--green-dark));
+  }
+
+  .course-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at top, rgba(74,144,217,0.08), transparent 70%);
+    pointer-events: none;
+  }
+
+  .course-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 21px;
+    color: var(--white);
+    margin-bottom: 14px;
+    line-height: 1.25;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .course-lessons {
+    font-family: 'EB Garamond', serif;
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .course-single-price {
+    font-family: 'EB Garamond', serif;
+    font-size: 17px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 16px;
+  }
+  .course-single-price span {
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .package-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--green-light);
+    margin-bottom: 4px;
+  }
+
+  .package-price {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: 34px;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  .package-price small {
+    font-size: 20px;
+    font-weight: 400;
+  }
+
+  .package-savings {
+    font-family: 'EB Garamond', serif;
+    font-size: 15px;
+    color: rgba(82,183,136,0.8);
+    margin-top: 5px;
+  }
+
+  .extras {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .extra-card {
+    background: var(--green-dark);
+    border-radius: 12px;
+    padding: 22px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 6px 18px rgba(27,67,50,0.35);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .extra-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2.5px;
+    background: linear-gradient(90deg, transparent, var(--blue-light), transparent);
+  }
+
+  .extra-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--white);
+  }
+
+  .extra-detail {
+    font-family: 'EB Garamond', serif;
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 3px;
+  }
+
+  .extra-price {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--silver-light);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .extra-price-unit {
+    font-family: 'EB Garamond', serif;
+    font-size: 14px;
+    color: rgba(192,192,192,0.6);
+    text-align: right;
+  }
+
+  .footer-note {
+    text-align: center;
+    margin-top: 30px;
+    font-family: 'EB Garamond', serif;
+    font-size: 17px;
+    color: var(--text-dark);
+    opacity: 0.55;
+    font-style: italic;
+  }
+
+  .footer-note .accent {
+    color: var(--blue-dark);
+    font-weight: 600;
+    opacity: 1;
+  }
+
+  @media (max-width: 880px) {
+    .price-sheet { width: 100%; }
+    .content { padding: 40px 28px; }
+    .courses-grid { grid-template-columns: 1fr; }
+    .extras { grid-template-columns: 1fr; }
+    .hogwarts-title { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="price-sheet">
+  <div class="border-frame"></div>
+
+  <div class="corner corner-tl">
+    <svg viewBox="0 0 40 40" fill="none">
+      <path d="M4 4 L4 20 Q4 4 20 4 Z" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+      <circle cx="10" cy="10" r="2.5" fill="#2D6A4F" opacity="0.7"/>
+    </svg>
+  </div>
+  <div class="corner corner-tr">
+    <svg viewBox="0 0 40 40" fill="none">
+      <path d="M4 4 L4 20 Q4 4 20 4 Z" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+      <circle cx="10" cy="10" r="2.5" fill="#2D6A4F" opacity="0.7"/>
+    </svg>
+  </div>
+  <div class="corner corner-bl">
+    <svg viewBox="0 0 40 40" fill="none">
+      <path d="M4 4 L4 20 Q4 4 20 4 Z" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+      <circle cx="10" cy="10" r="2.5" fill="#2D6A4F" opacity="0.7"/>
+    </svg>
+  </div>
+  <div class="corner corner-br">
+    <svg viewBox="0 0 40 40" fill="none">
+      <path d="M4 4 L4 20 Q4 4 20 4 Z" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+      <circle cx="10" cy="10" r="2.5" fill="#2D6A4F" opacity="0.7"/>
+    </svg>
+  </div>
+
+  <div class="content">
+    <div class="header">
+      <svg class="shield-icon" viewBox="0 0 64 64" fill="none">
+        <path d="M32 4L8 16V32C8 46 18 56 32 60C46 56 56 46 56 32V16L32 4Z" fill="#1E3A5F" stroke="#2D6A4F" stroke-width="1.5"/>
+        <path d="M32 10L14 20V32C14 43 22 51 32 55C42 51 50 43 50 32V20L32 10Z" fill="#0F2440"/>
+        <text x="32" y="40" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" font-weight="900" fill="#FFFFFF" opacity="0.9">H</text>
+        <path d="M20 24L32 18L44 24" stroke="#52B788" stroke-width="1" opacity="0.5"/>
+        <path d="M20 44L32 50L44 44" stroke="#52B788" stroke-width="1" opacity="0.5"/>
+      </svg>
+
+      <div class="academy-name">Академия</div>
+      <div class="hogwarts-title">Hogwarts</div>
+      <div class="subtitle">Прайс-лист</div>
+    </div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="section-title">Курсы чтения</div>
+    <div class="section-note">Занятия 3 раза в неделю · Длительность 1 час</div>
+
+    <div class="courses-grid">
+      <div class="course-card">
+        <div class="course-name">Азбука</div>
+        <div class="course-lessons">45 занятий</div>
+        <div class="course-single-price">1 занятие — <span>4 000 ₸</span></div>
+        <div class="package-label">Пакет</div>
+        <div class="package-price">157 500<small> ₸</small></div>
+        <div class="package-savings">1 занятие — 3 500 ₸</div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-name">Читаем без слогов</div>
+        <div class="course-lessons">20 занятий</div>
+        <div class="course-single-price">1 занятие — <span>4 000 ₸</span></div>
+        <div class="package-label">Пакет</div>
+        <div class="package-price">70 000<small> ₸</small></div>
+        <div class="package-savings">1 занятие — 3 500 ₸</div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-name">Интенсив по чтению</div>
+        <div class="course-lessons">15 занятий</div>
+        <div class="course-single-price">1 занятие — <span>4 000 ₸</span></div>
+        <div class="package-label">Пакет</div>
+        <div class="package-price">52 500<small> ₸</small></div>
+        <div class="package-savings">1 занятие — 3 500 ₸</div>
+      </div>
+    </div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="section-title">Дополнительные услуги</div>
+
+    <div class="extras">
+      <div class="extra-card">
+        <div>
+          <div class="extra-name">Продлёнка</div>
+          <div class="extra-detail">+ питание</div>
+        </div>
+        <div>
+          <div class="extra-price">4 000 ₸</div>
+          <div class="extra-price-unit">за день</div>
+        </div>
+      </div>
+
+      <div class="extra-card">
+        <div>
+          <div class="extra-name">Домашнее задание</div>
+          <div class="extra-detail">помощь с выполнением</div>
+        </div>
+        <div>
+          <div class="extra-price">3 500 ₸</div>
+          <div class="extra-price-unit">за занятие</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Цены актуальны до сентября · <span class="accent">с сентября стоимость будет выше</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
